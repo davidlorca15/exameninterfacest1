@@ -12,6 +12,7 @@ public class Vehiculo {
     private LocalDate fechaMatriculacion;
     private String propietario;
     private String telefono;
+    private String estado;
     private final ObservableList<Reparacion> reparaciones = FXCollections.observableArrayList();
 
     public static class Reparacion {
@@ -51,12 +52,17 @@ public class Vehiculo {
     }
 
 
-    public Vehiculo(String matricula, TipoVehiculo tipo, LocalDate fechaMatriculacion, String propietario, String telefono) {
+    public Vehiculo(String matricula, TipoVehiculo tipo, LocalDate fechaMatriculacion, String propietario, String telefono, String estado) {
         this.matricula = matricula;
         this.tipo = tipo;
         this.fechaMatriculacion = fechaMatriculacion;
         this.propietario = propietario;
         this.telefono = telefono;
+        this.estado = estado;
+    }
+
+    public Vehiculo(String matricula, TipoVehiculo tipo, LocalDate fechaMatriculacion, String propietario, String telefono) {
+        this(matricula, tipo, fechaMatriculacion, propietario, telefono, "Pendiente");
     }
 
     public void agregarReparacion(LocalDate fecha, String motivo, double importe) {
@@ -113,6 +119,14 @@ public class Vehiculo {
 
     public void setTelefono(String telefono) {
         this.telefono = telefono;
+    }
+
+    public String getEstado() {
+        return estado;
+    }
+
+    public void setEstado(String estado) {
+        this.estado = estado;
     }
 
     public ObservableList<Reparacion> getReparaciones() {

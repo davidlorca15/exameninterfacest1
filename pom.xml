@@ -44,7 +44,7 @@
                 <artifactId>javafx-maven-plugin</artifactId>
                 <version>0.0.8</version>
                 <configuration>
-                    <mainClass>com.cesur.tallerautoplus/com.cesur.tallerautoplus.Main</mainClass>
+                    <mainClass>com.cesur.tallerautoplus/com.cesur.taller.Main</mainClass>
                 </configuration>
             </plugin>
         </plugins>

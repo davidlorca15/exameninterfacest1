@@ -12,6 +12,8 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.Circle?>
 <?import javafx.scene.shape.SVGPath?>
@@ -19,7 +21,7 @@
 <ScrollPane fitToWidth="true" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="com.cesur.taller.controller.FichaVehiculoController">
     <stylesheets>
-        <URL value="@../../../../../../../taller/src/main/resources/com/cesur/taller/styles.css"/>
+        <URL value="@styles.css"/>
     </stylesheets>
     <content>
         <VBox spacing="12.0">
@@ -29,6 +31,11 @@
 
             <VBox styleClass="cabecera" spacing="4.0">
                 <HBox alignment="CENTER_LEFT" spacing="10.0">
+                    <ImageView fitHeight="40.0" fitWidth="40.0" pickOnBounds="true" preserveRatio="true">
+                        <image>
+                            <Image url="@logo.png"/>
+                        </image>
+                    </ImageView>
                     <VBox spacing="2.0">
                         <Label text="Taller AutoPlus" styleClass="titulo-app"/>
                         <Label text="Ficha de vehículo" styleClass="subtitulo-ventana"/>

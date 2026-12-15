@@ -37,6 +37,12 @@ public class MainController {
     private TableColumn<Vehiculo, String> colPropietario;
 
     @FXML
+    private TableColumn<Vehiculo, String> colTelefono;
+
+    @FXML
+    private TableColumn<Vehiculo, String> colEstado;
+
+    @FXML
     private Label lblResumenTipos;
 
     @FXML
@@ -47,6 +53,8 @@ public class MainController {
         colMatricula.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getMatricula()));
         colTipo.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getTipo().getEtiqueta()));
         colPropietario.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getPropietario()));
+        colTelefono.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getTelefono()));
+        colEstado.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getEstado()));
 
         cmbFiltroTipo.getItems().add("Todos los tipos");
         for (TipoVehiculo tipo : TipoVehiculo.values()) {
