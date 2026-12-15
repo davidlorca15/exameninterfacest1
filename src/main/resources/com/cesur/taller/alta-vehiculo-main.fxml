@@ -1,16 +1,71 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import java.net.URL?>
 <?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.VBox?>
-
 <?import javafx.scene.control.Button?>
-<VBox alignment="CENTER" spacing="20.0" xmlns:fx="http://javafx.com/fxml"
-      fx:controller="com.cesur.taller.HelloController">
-    <padding>
-        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
-    </padding>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.shape.SVGPath?>
 
-    <Label fx:id="welcomeText"/>
-    <Button text="Hello!" onAction="#onHelloButtonClick"/>
-</VBox>
+<ScrollPane fitToWidth="true" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.cesur.taller.controller.AltaVehiculoController">
+    <stylesheets>
+        <URL value="@styles.css"/>
+    </stylesheets>
+    <content>
+        <VBox spacing="12.0">
+            <padding>
+                <Insets top="12.0" right="12.0" bottom="12.0" left="12.0"/>
+            </padding>
+
+            <VBox styleClass="cabecera" spacing="4.0">
+                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                    <VBox spacing="2.0">
+                        <Label text="Taller AutoPlus" styleClass="titulo-app"/>
+                        <Label text="Alta de vehículo" styleClass="subtitulo-ventana"/>
+                    </VBox>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <StackPane prefWidth="36.0" prefHeight="36.0">
+                        <Circle radius="18.0" fill="#162B47" stroke="#F5B700" strokeWidth="1.5"/>
+                        <SVGPath content="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"
+                                 fill="#FFFFFF" scaleX="0.95" scaleY="0.95"/>
+                    </StackPane>
+                </HBox>
+            </VBox>
+
+            <VBox styleClass="tarjeta" spacing="8.0">
+                <Label text="Datos del nuevo vehículo" styleClass="titulo-seccion"/>
+
+                <Label text="Matrícula *" styleClass="etiqueta-campo"/>
+                <TextField fx:id="txtMatricula" promptText="Ej. 1234-ABC" styleClass="texto-normal"/>
+
+                <Label text="Tipo *" styleClass="etiqueta-campo"/>
+                <ComboBox fx:id="cmbTipo" maxWidth="Infinity" styleClass="texto-normal"/>
+
+                <Label text="Fecha de matriculación" styleClass="etiqueta-campo"/>
+                <DatePicker fx:id="dpFechaMatriculacion" maxWidth="Infinity" styleClass="texto-normal"/>
+
+                <Label text="Propietario *" styleClass="etiqueta-campo"/>
+                <TextField fx:id="txtPropietario" promptText="Nombre o escudería" styleClass="texto-normal"/>
+
+                <Label text="Teléfono (solo números)" styleClass="etiqueta-campo"/>
+                <TextField fx:id="txtTelefono" promptText="Ej. 600123456" styleClass="texto-normal"/>
+
+                <Label fx:id="lblError" text="" wrapText="true" styleClass="texto-error"/>
+
+                <Button fx:id="btnGuardar" text="Guardar vehículo" maxWidth="Infinity"
+                        onAction="#onGuardarVehiculo" styleClass="btn-destacado"/>
+                <Button fx:id="btnVolver" text="Volver al listado" maxWidth="Infinity"
+                        onAction="#onVolverPrincipal" styleClass="btn-principal"/>
+            </VBox>
+        </VBox>
+    </content>
+</ScrollPane>
